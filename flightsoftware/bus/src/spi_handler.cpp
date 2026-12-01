@@ -3,7 +3,6 @@
 #include "bus_handler.hpp"
 #include "ibus.hpp"
 #include "main.h"
-#include "portmacro.h"
 
 SPIHandler::SPIHandler(IBus* bus) : BusHandler(bus) {
     request_queue_ = xQueueCreateStatic(kQueueSize, sizeof(SPIBusRequest),
@@ -36,10 +35,9 @@ void SPIHandler::processBusRequest(SPIBusRequest& request) {
     current_request_ = &request;
     switch (request.bus_request.comm_type) {
         case BusRequestType::kTxRx:
-            bus_->transmitReceiveDMA(bus_request.tx_buffer,
-                                     bus_request.tx_length,
-                                     bus_request.rx_buffer,
-                                     bus_request.rx_length);
+            bus_->transmitReceiveDMA(
+                bus_request.tx_buffer, bus_request.tx_length,
+                bus_request.rx_buffer, bus_request.rx_length);
             break;
         case BusRequestType::kTx:
             bus_->transmitDMA(bus_request.tx_buffer, bus_request.tx_length);

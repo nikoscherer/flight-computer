@@ -19,7 +19,7 @@ IBus::CommStatus STM32I2CBus::transmitReceiveDMA(const uint8_t* tx_buffer,
 
 IBus::CommStatus STM32I2CBus::transmitDMA(const uint8_t* tx_buffer,
                                           size_t tx_length) {
-    return IBus::CommStatus::kError;
+
 };
 IBus::CommStatus STM32I2CBus::receiveDMA(uint8_t* rx_buffer, size_t rx_length) {
     return IBus::CommStatus::kError;

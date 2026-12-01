@@ -1,7 +1,6 @@
 #pragma once
 
 #include "main.h"
-#include "stm32l4xx_hal_i2c.h"
 
 #ifdef __cplusplus
 extern "C" {

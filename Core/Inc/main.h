@@ -94,7 +94,9 @@ void Error_Handler(void);
 #define SWO_GPIO_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
-
+void i2c1TaskHandler(void* argument);
+void qspiTaskHandler(void* argument);
+void barometerTask(void* argument);
 /* USER CODE END Private defines */
 
 #ifdef __cplusplus

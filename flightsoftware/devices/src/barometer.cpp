@@ -56,6 +56,8 @@ void Barometer::getD1ConversionRequest(SPIBusRequest& request) {
     bus_req.tx_length = sizeof(tx_conv_d1_);
 
     bus_req.comm_type = BusRequestType::kTx;
+    request.bus_request.comm_data_type =
+        static_cast<uint8_t>(BarometerCommDataType::kConvertD1);
 
     request.gpio_port = cs_gpio_port_;
     request.cs_pin = cs_pin_;
@@ -70,6 +72,8 @@ void Barometer::getD2ConversionRequest(SPIBusRequest& request) {
     bus_req.tx_length = sizeof(tx_conv_d2_);
 
     bus_req.comm_type = BusRequestType::kTx;
+    request.bus_request.comm_data_type =
+        static_cast<uint8_t>(BarometerCommDataType::kConvertD2);
 
     request.gpio_port = cs_gpio_port_;
     request.cs_pin = cs_pin_;
@@ -94,11 +98,15 @@ void Barometer::getADCReadRequest_(SPIBusRequest& request) {
 
 void Barometer::getADCReadD1Request(SPIBusRequest& request) {
     getADCReadRequest_(request);
+    request.bus_request.comm_data_type =
+        static_cast<uint8_t>(BarometerCommDataType::kReadD1ADC);
     request.bus_request.rx_buffer = rx_adc_read_d1_;
 }
 
 void Barometer::getADCReadD2Request(SPIBusRequest& request) {
     getADCReadRequest_(request);
+    request.bus_request.comm_data_type =
+        static_cast<uint8_t>(BarometerCommDataType::kReadD2ADC);
     request.bus_request.rx_buffer = rx_adc_read_d2_;
 }
 

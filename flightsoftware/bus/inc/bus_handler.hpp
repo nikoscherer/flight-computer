@@ -18,6 +18,7 @@ struct BusRequest {
     uint32_t timeout;
 
     BusRequestType comm_type;
+    uint8_t comm_data_type;
 };
 
 enum SPIDeviceID : uint8_t { kIMU = 0, kBarometer = 1 };
@@ -28,6 +29,13 @@ struct SPIBusRequest {
 
     GPIO_TypeDef* gpio_port;
     uint16_t cs_pin;
+};
+
+enum I2CDeviceID : uint8_t { kGPS = 0 };
+
+struct I2CBusRequest {
+    I2CDeviceID id;
+    BusRequest bus_request;
 };
 
 class BusHandler {

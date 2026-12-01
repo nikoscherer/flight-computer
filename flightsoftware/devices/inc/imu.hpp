@@ -16,6 +16,8 @@ struct IMUData {
     float yaw_vel;
 };
 
+enum class IMUCommDataType : uint8_t { kRead = 0 };
+
 class IMU : public IDevice {
    public:
     IMU(IBus* bus, GPIO_TypeDef* cs_gpio_port, uint16_t cs_pin,

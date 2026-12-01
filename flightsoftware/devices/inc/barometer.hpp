@@ -10,6 +10,13 @@ struct BarometerData {
     float temperature;
 };
 
+enum class BarometerCommDataType : uint8_t {
+    kConvertD1 = 0,
+    kConvertD2 = 1,
+    kReadD1ADC = 2,
+    kReadD2ADC = 3
+};
+
 class Barometer : public IDevice {
    public:
     Barometer(IBus* bus, GPIO_TypeDef* cs_gpio_port, uint16_t cs_pin,

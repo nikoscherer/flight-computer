@@ -92,6 +92,7 @@ void IMU::getReadRequest(SPIBusRequest& request) {
     bus_req.rx_buffer = rx_read_buffer_;
     bus_req.tx_length = kTxRxReadLength_;
     bus_req.rx_length = kTxRxReadLength_;
+    bus_req.comm_data_type = static_cast<uint8_t>(IMUCommDataType::kRead);
 
     bus_req.comm_type = BusRequestType::kTxRx;
 
