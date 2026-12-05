@@ -1,0 +1,1 @@
+TEST(FlashChipTest, findLocation) {}

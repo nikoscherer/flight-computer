@@ -25,6 +25,7 @@ if (NOT BUILD_TESTS)
         devices/src/imu.cpp
         devices/src/barometer.cpp
         devices/src/gps.cpp
+        devices/src/flash_chip.cpp
     )
 
     target_include_directories(flightcore PUBLIC

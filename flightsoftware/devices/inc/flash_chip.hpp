@@ -1,5 +1,8 @@
 #pragma once
 
-// class FlashChip : public IDevice {
+class FlashChip : public IDevice {
+    //    public:
 
-// };
+   private:
+    bool findNewLocation();
+};
