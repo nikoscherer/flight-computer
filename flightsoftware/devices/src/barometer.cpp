@@ -23,7 +23,7 @@ DeviceStatus Barometer::initialize() {
         return DeviceStatus::kError;
     }
 
-    vTaskDelay(pdMS_TO_TICKS(5));  // 2.8ms reload required
+    vTaskDelay(pdMS_TO_TICKS(3));  // 2.8ms reload required
 
     // Read PROM
     for (uint8_t i = 0; i < kPROMCount_; i++) {

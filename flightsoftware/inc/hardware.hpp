@@ -10,6 +10,7 @@
 #include "stm32_spi_bus.hpp"
 
 extern SPI_HandleTypeDef hspi1;
+extern QSPI_HandleTypeDef hqspi;
 extern I2C_HandleTypeDef hi2c1;
 
 extern STM32SPIBus spi1_bus;

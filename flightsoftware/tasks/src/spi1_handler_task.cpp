@@ -14,6 +14,8 @@ void spi1TaskHandler(void* argument) {
         // Error
     }
 
+    spi1_handler.execute();
+
     imu_status = imu.setConfig(imu_config);
 
     if (imu_status != DeviceStatus::kOk) {
@@ -25,7 +27,7 @@ void spi1TaskHandler(void* argument) {
     if (baro_status != DeviceStatus::kOk) {
         // Error
     } else {
-        // xTaskNotify(BarometerTaskHandle, 0x00, eSetBits);
+        xTaskNotify(BarometerTaskHandle, 0x01, eSetBits);
     }
 
     SPIBusRequest imu_request;

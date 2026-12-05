@@ -1,13 +1,13 @@
-#pragma once
+// #pragma once
 
-#include "main.h"
+// #include "main.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
+// #ifdef __cplusplus
+// extern "C" {
+// #endif
 
-void qspiTaskHandler(void* argument);
+// void qspiTaskHandler(void* argument);
 
-#ifdef __cplusplus
-}
-#endif
+// #ifdef __cplusplus
+// }
+// #endif

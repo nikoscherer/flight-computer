@@ -31,22 +31,22 @@ void barometerTask(void* argument) {
             case BarometerState::kConvertD1:
                 baro.getD1ConversionRequest(baro_request);
                 next_state = BarometerState::kReadD1;
-                xFrequency = pdMS_TO_TICKS(10);
+                xFrequency = pdMS_TO_TICKS(baro.getConvertTime() + 5);
                 break;
             case BarometerState::kReadD1:
                 baro.getADCReadD1Request(baro_request);
                 next_state = BarometerState::kConvertD2;
-                xFrequency = pdMS_TO_TICKS(10);
+                xFrequency = pdMS_TO_TICKS(5);
                 break;
             case BarometerState::kConvertD2:
                 baro.getD2ConversionRequest(baro_request);
                 next_state = BarometerState::kReadD2;
-                xFrequency = pdMS_TO_TICKS(10);
+                xFrequency = pdMS_TO_TICKS(baro.getConvertTime() + 5);
                 break;
             case BarometerState::kReadD2:
                 baro.getADCReadD2Request(baro_request);
                 next_state = BarometerState::kConvertD1;
-                xFrequency = pdMS_TO_TICKS(10);
+                xFrequency = pdMS_TO_TICKS(5);
                 break;
         }
 

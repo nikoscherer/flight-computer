@@ -5,6 +5,7 @@
 #include "idevice.hpp"
 #include "main.h"
 #include "spi_handler.hpp"
+#include "stm32_spi_bus.hpp"
 
 struct IMUData {
     float x_accel;
@@ -20,7 +21,7 @@ enum class IMUCommDataType : uint8_t { kRead = 0 };
 
 class IMU : public IDevice {
    public:
-    IMU(IBus* bus, GPIO_TypeDef* cs_gpio_port, uint16_t cs_pin,
+    IMU(SPIHandler* bus, GPIO_TypeDef* cs_gpio_port, uint16_t cs_pin,
         SPIDeviceID dev_id);
 
     // IMU Config
@@ -185,7 +186,7 @@ class IMU : public IDevice {
     IBus::CommStatus setGyroODR(GyroODR gyro_odr);
 
    private:
-    IBus* bus_;
+    SPIHandler* bus_;
 
     GPIO_TypeDef* cs_gpio_port_;
     uint16_t cs_pin_;

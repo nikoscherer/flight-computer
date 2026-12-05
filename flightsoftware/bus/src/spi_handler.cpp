@@ -1,5 +1,7 @@
 #include "spi_handler.hpp"
 
+#include <cstdint>
+
 #include "bus_handler.hpp"
 #include "ibus.hpp"
 #include "main.h"

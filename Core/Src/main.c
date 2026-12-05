@@ -50,6 +50,8 @@ I2C_HandleTypeDef hi2c1;
 DMA_HandleTypeDef hdma_i2c1_rx;
 DMA_HandleTypeDef hdma_i2c1_tx;
 
+QSPI_HandleTypeDef hqspi;
+
 SPI_HandleTypeDef hspi1;
 DMA_HandleTypeDef hdma_spi1_rx;
 DMA_HandleTypeDef hdma_spi1_tx;
@@ -93,6 +95,7 @@ static void MX_DMA_Init(void);
 static void MX_USART2_UART_Init(void);
 static void MX_SPI1_Init(void);
 static void MX_I2C1_Init(void);
+static void MX_QUADSPI_Init(void);
 void spi1TaskHandler(void* argument);
 
 /* USER CODE BEGIN PFP */
@@ -137,6 +140,7 @@ int main(void) {
     MX_USART2_UART_Init();
     MX_SPI1_Init();
     MX_I2C1_Init();
+    MX_QUADSPI_Init();
     /* USER CODE BEGIN 2 */
     /* USER CODE END 2 */
 
@@ -184,9 +188,12 @@ int main(void) {
 
     /* USER CODE BEGIN RTOS_EVENTS */
     /* add events, ... */
+
     vTaskSuspend(SPI1TaskHandlerHandle);
+    // vTaskSuspend(QSPITaskHandle);
     vTaskSuspend(I2C1TaskHandle);
     vTaskSuspend(BarometerTaskHandle);
+
     /* USER CODE END RTOS_EVENTS */
 
     /* Start scheduler */
@@ -291,6 +298,37 @@ static void MX_I2C1_Init(void) {
     /* USER CODE BEGIN I2C1_Init 2 */
 
     /* USER CODE END I2C1_Init 2 */
+}
+
+/**
+ * @brief QUADSPI Initialization Function
+ * @param None
+ * @retval None
+ */
+static void MX_QUADSPI_Init(void) {
+    /* USER CODE BEGIN QUADSPI_Init 0 */
+
+    /* USER CODE END QUADSPI_Init 0 */
+
+    /* USER CODE BEGIN QUADSPI_Init 1 */
+
+    /* USER CODE END QUADSPI_Init 1 */
+    /* QUADSPI parameter configuration*/
+    hqspi.Instance = QUADSPI;
+    hqspi.Init.ClockPrescaler = 255;
+    hqspi.Init.FifoThreshold = 1;
+    hqspi.Init.SampleShifting = QSPI_SAMPLE_SHIFTING_NONE;
+    hqspi.Init.FlashSize = 1;
+    hqspi.Init.ChipSelectHighTime = QSPI_CS_HIGH_TIME_1_CYCLE;
+    hqspi.Init.ClockMode = QSPI_CLOCK_MODE_0;
+    hqspi.Init.FlashID = QSPI_FLASH_ID_1;
+    hqspi.Init.DualFlash = QSPI_DUALFLASH_DISABLE;
+    if (HAL_QSPI_Init(&hqspi) != HAL_OK) {
+        Error_Handler();
+    }
+    /* USER CODE BEGIN QUADSPI_Init 2 */
+
+    /* USER CODE END QUADSPI_Init 2 */
 }
 
 /**

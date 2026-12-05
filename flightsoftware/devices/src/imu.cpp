@@ -6,10 +6,12 @@
 #include "ibus.hpp"
 #include "idevice.hpp"
 #include "main.h"
+#include "spi_handler.hpp"
+#include "stm32_spi_bus.hpp"
 
 #define g 9.80665f
 
-IMU::IMU(IBus* bus, GPIO_TypeDef* cs_gpio_port, uint16_t cs_pin,
+IMU::IMU(SPIHandler* bus, GPIO_TypeDef* cs_gpio_port, uint16_t cs_pin,
          SPIDeviceID dev_id)
     : bus_(bus),
       cs_gpio_port_(cs_gpio_port),
@@ -27,9 +29,25 @@ DeviceStatus IMU::initialize() {
     // Disale I2C and I3C
     uint8_t tx_if_cfg[2] = {kRegisterIF_CFG_, 0x01};
 
-    HAL_GPIO_WritePin(cs_gpio_port_, cs_pin_, GPIO_PIN_RESET);
-    bus_->transmit(tx_if_cfg, 2, kTimeout_);
-    HAL_GPIO_WritePin(cs_gpio_port_, cs_pin_, GPIO_PIN_SET);
+    SPIBusRequest request;
+    request.id = dev_id_;
+    BusRequest& bus_req = request.bus_request;
+    bus_req.tx_buffer = tx_if_cfg;
+    bus_req.tx_length = sizeof(tx_if_cfg);
+    // bus_req.comm_data_type = static_cast<uint8_t>(IMUCommDataType::kDisable);
+
+    bus_req.comm_type = BusRequestType::kTx;
+
+    request.gpio_port = cs_gpio_port_;
+    request.cs_pin = cs_pin_;
+
+    request.bus_request = bus_req;
+
+    bus_->addRequest(request);
+
+    // HAL_GPIO_WritePin(cs_gpio_port_, cs_pin_, GPIO_PIN_RESET);
+    // bus_->transmit(tx_if_cfg, 2, kTimeout_);
+    // HAL_GPIO_WritePin(cs_gpio_port_, cs_pin_, GPIO_PIN_SET);
 
     return DeviceStatus::kOk;
 }
@@ -77,10 +95,10 @@ DeviceStatus IMU::setConfig(const IMU::Config& config) {
 
 // Blocking
 DeviceStatus IMU::read() {
-    HAL_GPIO_WritePin(cs_gpio_port_, cs_pin_, GPIO_PIN_RESET);
-    bus_->transmitReceive(tx_read_buffer_, kTxRxReadLength_, rx_read_buffer_,
-                          kTxRxReadLength_, kTimeout_);
-    HAL_GPIO_WritePin(cs_gpio_port_, cs_pin_, GPIO_PIN_SET);
+    // HAL_GPIO_WritePin(cs_gpio_port_, cs_pin_, GPIO_PIN_RESET);
+    // bus_->transmitReceive(tx_read_buffer_, kTxRxReadLength_, rx_read_buffer_,
+    //                       kTxRxReadLength_, kTimeout_);
+    // HAL_GPIO_WritePin(cs_gpio_port_, cs_pin_, GPIO_PIN_SET);
 
     return DeviceStatus::kOk;
 }
@@ -257,12 +275,12 @@ IBus::CommStatus IMU::setGyroODR(GyroODR gyro_odr) {
     return writeRegister(kRegisterCTRL_2_, tx_ctrl2);
 }
 
-// Verify
 IBus::CommStatus IMU::writeRegister(uint8_t reg, uint8_t tx) {
     uint8_t tx_buffer[2] = {reg, tx};
-    HAL_GPIO_WritePin(cs_gpio_port_, cs_pin_, GPIO_PIN_RESET);
-    IBus::CommStatus status = bus_->transmit(tx_buffer, 2, kTimeout_);
-    HAL_GPIO_WritePin(cs_gpio_port_, cs_pin_, GPIO_PIN_SET);
+    // HAL_GPIO_WritePin(cs_gpio_port_, cs_pin_, GPIO_PIN_RESET);
+    IBus::CommStatus status;
+    // bus_->transmit(tx_buffer, 2, kTimeout_);
+    // HAL_GPIO_WritePin(cs_gpio_port_, cs_pin_, GPIO_PIN_SET);
 
     return status;
 }
@@ -270,10 +288,10 @@ IBus::CommStatus IMU::writeRegister(uint8_t reg, uint8_t tx) {
 IBus::CommStatus IMU::readRegister(uint8_t reg, uint8_t tx, uint8_t& rx) {
     uint8_t tx_buffer[2] = {reg, tx};
     uint8_t rx_buffer[2];
-    HAL_GPIO_WritePin(cs_gpio_port_, cs_pin_, GPIO_PIN_RESET);
-    IBus::CommStatus status =
-        bus_->transmitReceive(tx_buffer, 2, rx_buffer, 2, kTimeout_);
-    HAL_GPIO_WritePin(cs_gpio_port_, cs_pin_, GPIO_PIN_SET);
+    // HAL_GPIO_WritePin(cs_gpio_port_, cs_pin_, GPIO_PIN_RESET);
+    IBus::CommStatus status;
+    //     bus_->transmitReceive(tx_buffer, 2, rx_buffer, 2, kTimeout_);
+    // HAL_GPIO_WritePin(cs_gpio_port_, cs_pin_, GPIO_PIN_SET);
 
     if (status != IBus::CommStatus::kOk) {
         return IBus::CommStatus::kError;

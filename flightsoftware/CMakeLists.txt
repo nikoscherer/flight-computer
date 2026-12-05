@@ -9,12 +9,13 @@ if (NOT BUILD_TESTS)
 
         # Tasks
         tasks/src/spi1_handler_task.cpp
-        tasks/src/i2c1_handler_task.cpp
         tasks/src/qspi_handler_task.cpp
+        tasks/src/i2c1_handler_task.cpp
         tasks/src/barometer_task.cpp
 
         # Bus
         bus/stm32/stm32_spi_bus.cpp
+        bus/stm32/stm32_qspi_bus.cpp
         bus/stm32/stm32_i2c_bus.cpp
         bus/src/bus_handler.cpp
         bus/src/spi_handler.cpp

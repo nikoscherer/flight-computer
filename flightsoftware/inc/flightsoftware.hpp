@@ -12,7 +12,7 @@ extern "C" {
 #endif
 
 extern TaskHandle_t I2C1TaskHandle;
-extern TaskHandle_t QSPITaskHandle;
+// extern TaskHandle_t QSPITaskHandle;
 extern TaskHandle_t BarometerTaskHandle;
 
 extern IMUData imu_data;

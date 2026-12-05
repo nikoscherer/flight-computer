@@ -30,6 +30,34 @@ class Barometer : public IDevice {
         k4096 = 0x08
     };
 
+    struct OSRConfig {
+        OSR osr;
+        uint8_t conversion_time;  // ms
+    };
+    constexpr static OSRConfig getOSRConfig(OSR osr) {
+        OSRConfig cfg;
+        cfg.osr = osr;
+        switch (osr) {
+            case OSR::k4096:
+                cfg.conversion_time = 10;
+                break;
+            case OSR::k2048:
+                cfg.conversion_time = 6;
+                break;
+            case OSR::k1024:
+                cfg.conversion_time = 3;
+                break;
+            case OSR::k512:
+                cfg.conversion_time = 2;
+                break;
+            case OSR::k256:
+                cfg.conversion_time = 1;
+                break;
+        }
+
+        return cfg;
+    }
+
     DeviceStatus initialize() override;
 
     void getD1ConversionRequest(SPIBusRequest& request);
@@ -40,6 +68,7 @@ class Barometer : public IDevice {
     void parseData(BarometerData& baro_data);
 
     void setOSR(OSR osr);
+    uint8_t getConvertTime() { return osr_config_.conversion_time; }
 
     constexpr static uint8_t kPROMCount_ = 6;
     uint16_t prom_buffer_[kPROMCount_];
@@ -64,7 +93,7 @@ class Barometer : public IDevice {
 
     SPIDeviceID dev_id_;
 
-    OSR osr_ = OSR::k1024;
+    OSRConfig osr_config_ = getOSRConfig(OSR::k1024);
     PROM prom_;
 
     constexpr static uint8_t kCommandReset_ = 0x1E, kCommandConvD1Start_ = 0x40,
