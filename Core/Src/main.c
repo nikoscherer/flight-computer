@@ -71,21 +71,23 @@ const osThreadAttr_t SPI1TaskHandler_attributes = {
     .priority = (osPriority_t)osPriorityRealtime6,
 };
 /* USER CODE BEGIN PV */
-TaskHandle_t I2C1TaskHandle;
-StaticTask_t I2C1TaskControlBlock;
-StackType_t I2C1TaskBuffer[1024];
-uint32_t I2C1TaskStackSize = sizeof(I2C1TaskBuffer) / sizeof(I2C1TaskBuffer[0]);
+// TaskHandle_t I2C1TaskHandle;
+// StaticTask_t I2C1TaskControlBlock;
+// StackType_t I2C1TaskBuffer[1024];
+// uint32_t I2C1TaskStackSize = sizeof(I2C1TaskBuffer) /
+// sizeof(I2C1TaskBuffer[0]);
 
-TaskHandle_t QSPITaskHandle;
-StaticTask_t QSPITaskControlBlock;
-StackType_t QSPITaskBuffer[1024];
-uint32_t QSPITaskStackSize = sizeof(QSPITaskBuffer) / sizeof(QSPITaskBuffer[0]);
+// TaskHandle_t QSPITaskHandle;
+// StaticTask_t QSPITaskControlBlock;
+// StackType_t QSPITaskBuffer[1024];
+// uint32_t QSPITaskStackSize = sizeof(QSPITaskBuffer) /
+// sizeof(QSPITaskBuffer[0]);
 
-TaskHandle_t BarometerTaskHandle;
-StaticTask_t BarometerTaskControlBlock;
-StackType_t BarometerTaskBuffer[1024];
-uint32_t BarometerTaskStackSize =
-    sizeof(BarometerTaskBuffer) / sizeof(BarometerTaskBuffer[0]);
+// TaskHandle_t BarometerTaskHandle;
+// StaticTask_t BarometerTaskControlBlock;
+// StackType_t BarometerTaskBuffer[1024];
+// uint32_t BarometerTaskStackSize =
+//     sizeof(BarometerTaskBuffer) / sizeof(BarometerTaskBuffer[0]);
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -170,29 +172,30 @@ int main(void) {
 
     /* USER CODE BEGIN RTOS_THREADS */
     /* add threads, ... */
-    I2C1TaskHandle = xTaskCreateStatic(
-        i2c1TaskHandler, "I2C1Task", I2C1TaskStackSize, NULL,
-        tskIDLE_PRIORITY + 7, I2C1TaskBuffer, &I2C1TaskControlBlock);
-    configASSERT(I2C1TaskHandle != NULL);
+    // I2C1TaskHandle = xTaskCreateStatic(
+    //     i2c1TaskHandler, "I2C1Task", I2C1TaskStackSize, NULL,
+    //     tskIDLE_PRIORITY + 7, I2C1TaskBuffer, &I2C1TaskControlBlock);
+    // configASSERT(I2C1TaskHandle != NULL);
 
-    QSPITaskHandle = xTaskCreateStatic(
-        qspiTaskHandler, "QSPITask", QSPITaskStackSize, NULL,
-        tskIDLE_PRIORITY + 6, QSPITaskBuffer, &QSPITaskControlBlock);
-    configASSERT(QSPITaskHandle != NULL);
+    // QSPITaskHandle = xTaskCreateStatic(
+    //     qspiTaskHandler, "QSPITask", QSPITaskStackSize, NULL,
+    //     tskIDLE_PRIORITY + 6, QSPITaskBuffer, &QSPITaskControlBlock);
+    // configASSERT(QSPITaskHandle != NULL);
 
-    BarometerTaskHandle = xTaskCreateStatic(
-        barometerTask, "BarometerTask", BarometerTaskStackSize, NULL,
-        tskIDLE_PRIORITY + 6, BarometerTaskBuffer, &BarometerTaskControlBlock);
-    configASSERT(BarometerTaskHandle != NULL);
+    // BarometerTaskHandle = xTaskCreateStatic(
+    //     barometerTask, "BarometerTask", BarometerTaskStackSize, NULL,
+    //     tskIDLE_PRIORITY + 6, BarometerTaskBuffer,
+    //     &BarometerTaskControlBlock);
+    // configASSERT(BarometerTaskHandle != NULL);
     /* USER CODE END RTOS_THREADS */
 
     /* USER CODE BEGIN RTOS_EVENTS */
     /* add events, ... */
 
-    vTaskSuspend(SPI1TaskHandlerHandle);
+    // vTaskSuspend(SPI1TaskHandlerHandle);
     // vTaskSuspend(QSPITaskHandle);
-    vTaskSuspend(I2C1TaskHandle);
-    vTaskSuspend(BarometerTaskHandle);
+    // vTaskSuspend(I2C1TaskHandle);
+    // vTaskSuspend(BarometerTaskHandle);
 
     /* USER CODE END RTOS_EVENTS */
 

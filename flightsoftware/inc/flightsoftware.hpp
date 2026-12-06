@@ -15,18 +15,18 @@ extern TaskHandle_t I2C1TaskHandle;
 // extern TaskHandle_t QSPITaskHandle;
 extern TaskHandle_t BarometerTaskHandle;
 
-extern IMUData imu_data;
-extern bool imu_data_ready;
-extern DeviceStatus imu_status;
+// extern IMUData imu_data;
+// extern bool imu_data_ready;
+// extern DeviceStatus imu_status;
 
-extern BarometerData baro_data;
-extern bool baro_data_ready;
-extern DeviceStatus baro_status;
+// extern BarometerData baro_data;
+// extern bool baro_data_ready;
+// extern DeviceStatus baro_status;
 
-extern GPSData gps_data;
-extern bool gps_read_ready;
-extern bool gps_data_ready;
-extern DeviceStatus gps_status;
+// extern GPSData gps_data;
+// extern bool gps_read_ready;
+// extern bool gps_data_ready;
+// extern DeviceStatus gps_status;
 
 #ifdef __cplusplus
 }
